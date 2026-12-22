@@ -370,7 +370,9 @@
       nouvelle, reussi, rate, direDebut,
       arreter() { jeton++; q = null; Voix.taire(); },
       touche, disposer, pageMots,
-      estFinie: () => finie,
+      /* Pendant que la question suivante se charge, l'ancienne est encore à
+         l'écran : la toucher ne doit pas répondre à la place de la nouvelle. */
+      estFinie: () => finie || !q,
       voixChangee() { majEcoute(); if (q && jeu.voixChangee) jeu.voixChangee(); }
     };
   }
