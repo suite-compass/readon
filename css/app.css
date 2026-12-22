@@ -1,0 +1,603 @@
+/* Read'On — feuille de style. Palette et thèmes de Fun'On, accent or. */
+
+:root {
+  --safe-haut:   env(safe-area-inset-top, 0px);
+  --safe-bas:    env(safe-area-inset-bottom, 0px);
+  --safe-gauche: env(safe-area-inset-left, 0px);
+  --safe-droite: env(safe-area-inset-right, 0px);
+
+  --fond: #1D2733;
+  --plateau: #2B3847;
+  --ui-texte: #F2F6FA;
+  --ui-texte-doux: #A9BCD2;
+  --ui-texte-fort: #C2D2E3;
+  --ui-bord: #3A4A5E;
+  --ui-bouton: #42546B;
+  --ui-bouton-bord: #55687F;
+  --ui-bouton-bord-fort: #8FA8C4;
+  --ui-choisi: #FFD36B;
+  --ui-sur-choisi: #2A1C00;
+  --ui-focus: #FFD400;
+  --ui-juste: #4FD08A;
+  --ui-aide: #7DB7FF;
+  --ui-modele: #8497AD;
+  --voile: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+
+  /* Les cartes d'images : blanches dans les deux thèmes, car les
+     pictogrammes perdent leurs contours sur un fond sombre. */
+  --carte: #FFFFFF;
+  --carte-encre: #142438;
+  --carte-bord: #9FB1C4;
+}
+/* Deux fois les mêmes valeurs : le réglage de l'appareil, puis le choix
+   explicite, qui l'emporte. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="sombre"]) {
+    --fond: #EEF2F6; --plateau: #FFFFFF;
+    --ui-texte: #16202B; --ui-texte-doux: #51637A; --ui-texte-fort: #22303F;
+    --ui-bord: #C8D4E0; --ui-bouton: #DCE5EE; --ui-bouton-bord: #AFC0D0; --ui-bouton-bord-fort: #7A8FA6;
+    --ui-choisi: #7A4E00; --ui-sur-choisi: #FFFFFF; --ui-focus: #1D5FB8;
+    --ui-juste: #1E8E52; --ui-aide: #2F6FC2; --ui-modele: #8A9AAC; --voile: rgba(0, 0, 0, .35);
+    color-scheme: light;
+  }
+}
+:root[data-theme="clair"] {
+  --fond: #EEF2F6; --plateau: #FFFFFF;
+  --ui-texte: #16202B; --ui-texte-doux: #51637A; --ui-texte-fort: #22303F;
+  --ui-bord: #C8D4E0; --ui-bouton: #DCE5EE; --ui-bouton-bord: #AFC0D0; --ui-bouton-bord-fort: #7A8FA6;
+  --ui-choisi: #7A4E00; --ui-sur-choisi: #FFFFFF; --ui-focus: #1D5FB8;
+  --ui-juste: #1E8E52; --ui-aide: #2F6FC2; --ui-modele: #8A9AAC; --voile: rgba(0, 0, 0, .35);
+  color-scheme: light;
+}
+html[data-suite="readon"] { --suite-accent: var(--ui-choisi); }
+
+/* ---- Base ---- */
+* { box-sizing: border-box; }
+html { height: 100%; overflow: hidden; }
+body {
+  margin: 0; height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none;
+  padding: 0 var(--safe-droite) 0 var(--safe-gauche);
+  background: var(--fond); color: var(--ui-texte);
+  font-size: 16px; line-height: 1.4; touch-action: manipulation;
+}
+button { color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+.vue:focus { outline: none; }
+.ico { flex: none; width: 21px; height: 21px; display: block; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bt {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 44px; min-height: 44px; padding: 6px 12px;
+  border: 1px solid var(--ui-bouton-bord); border-radius: 12px;
+  background: var(--ui-bouton); color: var(--ui-texte);
+  font-size: 15px; font-weight: 600; line-height: 1.2;
+}
+.bt[aria-pressed="true"] { border-color: var(--ui-choisi); box-shadow: inset 0 0 0 1px var(--ui-choisi); }
+.bt.plein { background: var(--ui-choisi); border-color: var(--ui-choisi); color: var(--ui-sur-choisi); font-size: 18px; min-height: 52px; padding-inline: 28px; }
+@media (hover: hover) { .bt:hover { border-color: var(--ui-texte); } }
+
+/* ---- En-tête et commandes ---- */
+.entete { flex: none; padding: calc(var(--safe-haut) + 6px) 12px 6px; background: var(--plateau); }
+.entete .suite-name { margin: 0; }
+.jeux { display: flex; gap: 6px; margin-left: 12px; }
+.jeu { min-height: 44px; padding: 6px 12px; border: 2px solid transparent; border-radius: 12px; background: none; font-size: 15px; font-weight: 600; }
+.jeu[aria-pressed="true"] { border-color: var(--ui-choisi); background: var(--ui-bouton); }
+
+.commandes { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 12px; background: var(--plateau); border-bottom: 1px solid var(--ui-bord); }
+.sens { display: flex; gap: 6px; order: 1; margin-left: 12px; }
+#btn-reglages { order: 2; margin-left: auto; }
+
+.bandeau { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 12px; background: var(--ui-choisi); color: var(--ui-sur-choisi); font-weight: 700; }
+
+/* ---- Les vues ---- */
+.scene { flex: 1; min-height: 0; position: relative; }
+.vue { position: absolute; inset: 0; overflow-y: auto; padding: 10px 12px calc(var(--safe-bas) + 10px); }
+
+.dessin { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+.dessin img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+
+.mot { font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: .02em; text-align: center; white-space: nowrap; min-width: 0; }
+[data-ecriture="majuscules"] .mot { text-transform: uppercase; }
+
+/* ---- La question, à la verticale ---- */
+.vue-question {
+  display: grid; gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(116px, 1fr) auto auto auto;
+  grid-template-areas: "carte" "barre" "choix" "pied";
+  max-width: 1100px; margin-inline: auto;
+}
+.carte { grid-area: carte; }
+.barre { grid-area: barre; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.choix { grid-area: choix; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.pied { grid-area: pied; display: grid; justify-items: center; }
+.pied .bt { width: min(100%, 420px); }
+/* La place de « Suivant » est gardée : rien ne bouge quand il apparaît. */
+.reserve { visibility: hidden; }
+
+.ronds { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.ronds i { width: 15px; height: 15px; border: 2px solid var(--ui-bouton-bord-fort); border-radius: 50%; }
+.ronds .fait { background: var(--ui-choisi); border-color: var(--ui-choisi); }
+.ronds .ici { border: 4px solid var(--ui-choisi); }
+
+.carte, .choix-image, .fiche {
+  position: relative; background: var(--carte); color: var(--carte-encre);
+  border: 2px solid var(--carte-bord); border-radius: 16px;
+}
+.carte { cursor: pointer; container-type: size; padding: 8px; min-height: 0; }
+.dedans { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.carte .dessin { flex: 1 1 0; width: 100%; }
+.carte .mot { flex: none; max-width: 100%; white-space: normal; font-size: 32px; visibility: hidden; }
+.carte.modele .mot { visibility: visible; }
+.carte.trouvee { border: 4px solid var(--ui-juste); padding: 6px; cursor: pointer; }
+
+/* La réponse trouvée : une coche, un contour, et les autres s'effacent. */
+.carte.trouvee::after, .juste::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
+  background: #1E8E52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/80% no-repeat;
+}
+
+/* ---- Choisir un mot ---- */
+.choix-mot {
+  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 4px;
+  min-height: 56px; padding: 4px; border: 2px solid var(--ui-bouton-bord-fort); border-radius: 14px;
+  background: var(--plateau); color: var(--ui-texte);
+}
+.choix-mot .dessin { width: 44px; height: 44px; background: var(--carte); border-radius: 8px; visibility: hidden; }
+.choix-mot .mot { padding-right: 4px; }
+.revelee .dessin { visibility: visible; }
+.a-la-ligne .choix-mot .mot { white-space: normal; }
+
+/* ---- Choisir une image ---- */
+.choix-image { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; padding: 6px; }
+.choix-image .dessin { flex: 1 1 0; width: 100%; }
+.choix-image .mot { flex: none; width: 100%; white-space: normal; visibility: hidden; }
+.modele .choix-image .mot, .choix-image.revelee .mot { visibility: visible; }
+/* Quatre images : l’étiquette ne prend sa place que dans sa carte, une fois
+   révélée. La carte, elle, ne bouge pas. « mesure » : le temps du calcul. */
+.choix[data-n="4"]:not(.modele, .mesure) .choix-image:not(.revelee) .mot { display: none; }
+[data-sens="image"] .vue-question { grid-template-rows: auto auto minmax(230px, 1fr) auto; }
+[data-sens="image"] .carte { container-type: inline-size; min-height: 76px; }
+[data-sens="image"] .carte .mot { font-size: clamp(30px, 11cqi, 56px); white-space: normal; }
+[data-sens="image"] .choix { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+[data-sens="image"] .choix[data-n="3"] .choix-image:last-child { grid-column: 1 / -1; }
+/* Un mot long sous une image : une colonne, le mot à côté de son dessin. */
+[data-sens="image"] .choix.une-colonne { grid-template-columns: minmax(0, 1fr); }
+.une-colonne .choix-image { flex-direction: row; gap: 10px; }
+.une-colonne .choix-image .dessin { height: 100%; }
+.une-colonne .choix-image .mot { width: auto; max-width: 62%; }
+
+/* Un peu en retrait, sans rouge et sans mouvement. */
+.retrait { border-style: dashed; border-color: var(--ui-bouton-bord); }
+.choix-mot.retrait { background: transparent; color: var(--ui-texte-doux); }
+.choix-image.retrait .dessin { opacity: .55; }
+.entouree { outline: 5px solid var(--ui-aide); outline-offset: 1px; }
+.juste { border: 4px solid var(--ui-juste); }
+.choix-mot.juste { padding: 2px 2px 2px 2px; }
+/* À cheval sur le coin : la coche ne cache jamais une lettre. */
+.choix-mot.juste::after { top: -9px; right: -5px; width: 26px; height: 26px; }
+.repondu button { cursor: default; }
+.repondu button:not(.juste) { opacity: .45; }
+
+/* Peu de hauteur : l'image et son mot côte à côte. */
+@container (max-height: 190px) {
+  .dedans { flex-direction: row; gap: 12px; }
+  .carte .dessin { flex: 0 1 auto; width: auto; height: 100%; aspect-ratio: 1; }
+}
+
+/* ---- « Les mots », « Fini », messages ---- */
+.vue h2 { margin: 0; font-size: 24px; text-align: center; }
+.fiche { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px; min-width: 0; min-height: 56px; }
+.fiche .mot { white-space: normal; }
+.lignes { display: grid; gap: 7px; max-width: 520px; margin: 10px auto; }
+.lignes .fiche { justify-content: flex-start; }
+.lignes .dessin { flex: none; width: 56px; height: 56px; }
+.lignes .fiche { padding: 3px 10px; }
+.lignes .mot { text-align: left; }
+.pied-page { display: grid; justify-content: center; position: sticky; bottom: calc(-10px - var(--safe-bas)); padding: 8px 0 calc(10px + var(--safe-bas)); margin-bottom: calc(-10px - var(--safe-bas)); background: var(--fond); }
+
+.titre-fini { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.titre-fini .dessin, .grand .dessin { width: 48px; height: 48px; background: var(--carte); border-radius: 10px; }
+.vue-fini { display: flex; flex-direction: column; gap: 10px; }
+.vue-fini::before, .vue-fini::after { content: ""; margin: auto; }
+.fiches .fiche { padding: 4px 6px; }
+.fiches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fiches .fiche { flex-direction: column; gap: 2px; width: 168px; }
+.fiches .dessin { width: 100%; height: clamp(56px, 9.5vh, 150px); }
+.fiches .mot { font-size: 24px; letter-spacing: 0; }
+.actions { position: sticky; bottom: -10px; padding: 4px 0 10px; margin-bottom: -10px; background: var(--fond); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.grand { min-height: 60px; font-size: 20px; flex: 1 1 150px; max-width: 260px; }
+
+.vue-message { display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; font-size: 20px; }
+.vue-message[hidden] { display: none; }
+.vue-message p { margin: 0; }
+
+/* ---- Les panneaux ---- */
+dialog.panneau {
+  width: min(640px, calc(100vw - 20px)); padding: 0;
+  max-height: calc(100svh - 24px - 2 * max(var(--safe-haut), var(--safe-bas)));
+  border: 1px solid var(--ui-bord); border-radius: 18px; background: var(--plateau); color: var(--ui-texte);
+  touch-action: manipulation;
+}
+dialog.etroit { width: min(460px, calc(100vw - 20px)); }
+dialog.panneau::backdrop { background: var(--voile); }
+dialog.panneau[open] { display: flex; flex-direction: column; }
+.panneau-tete { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--ui-bord); }
+.panneau-tete h2 { margin: 0; font-size: 21px; }
+.panneau-corps { flex: 1 1 auto; min-height: 0; padding: 14px; overflow: auto; }
+
+.grille-listes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.carte-liste { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; min-width: 0; border: 2px solid var(--ui-bouton-bord); border-radius: 14px; background: var(--ui-bouton); font-size: 16px; font-weight: 600; line-height: 1.2; }
+.carte-liste .dessin { width: 72px; height: 72px; background: var(--carte); border-radius: 10px; }
+.lignes-niveaux { display: grid; gap: 8px; }
+.ligne-niveau { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 44px 8px 14px; border: 2px solid var(--ui-bouton-bord); border-radius: 14px; background: var(--ui-bouton); text-align: left; }
+.ligne-niveau .chiffre { font-size: 28px; font-weight: 800; color: var(--ui-choisi); }
+.ligne-niveau strong { display: block; font-size: 18px; }
+.ligne-niveau small { font-size: 15px; color: var(--ui-texte-fort); }
+.carte-liste[aria-pressed="true"], .ligne-niveau[aria-pressed="true"] { border-color: var(--ui-choisi); box-shadow: inset 0 0 0 2px var(--ui-choisi); }
+.carte-liste[aria-pressed="true"]::after, .ligne-niveau[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 10px; font-size: 22px; font-weight: 800; color: var(--ui-choisi); }
+
+#panneau-voir .panneau-corps { display: grid; gap: 12px; }
+#panneau-voir .fiche { flex-direction: column; }
+#panneau-voir .dessin { width: 100%; height: min(260px, 45vh); }
+
+.groupe { min-inline-size: 0; margin: 0 0 12px; padding: 12px; border: 1px solid var(--ui-bord); border-radius: 12px; }
+.groupe legend { padding: 0 6px; font-weight: 700; color: var(--ui-texte-fort); }
+.groupe p { margin: 8px 0; }
+.aide { font-size: 14px; color: var(--ui-texte-doux); }
+.note { color: var(--ui-choisi); }
+.champ { display: block; margin: 10px 0; font-weight: 600; }
+.champ select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 6px; font-size: 16px; color: var(--ui-texte); background: var(--ui-bouton); border: 1px solid var(--ui-bouton-bord-fort); border-radius: 10px; }
+#btn-tester { margin: 10px 0; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; }
+pre { margin: 0; white-space: pre-wrap; font-size: 13px; }
+.segments { display: flex; flex-wrap: wrap; gap: 8px; }
+.segments label { position: relative; flex: 1 1 auto; min-width: 70px; }
+.segments input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.segments span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 2px solid var(--ui-bouton-bord); border-radius: 10px; background: var(--ui-bouton); font-size: 15px; font-weight: 600; cursor: pointer; }
+.segments input:checked + span { border-color: var(--ui-choisi); box-shadow: inset 0 0 0 1px var(--ui-choisi); }
+.segments input:checked + span::before { content: "✓"; }
+.segments input:focus-visible + span { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+
+/* ---- Confort visuel : un simple fondu, jamais indispensable ---- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-confort="oui"] .vue { animation: fondu .25s ease-out; }
+  @keyframes fondu { from { opacity: 0; } }
+}
+
+/* ---- Téléphone ---- */
+@media (max-width: 760px) {
+  .commandes { padding-inline: 8px; gap: 6px; }
+  .sens { flex: 1 0 100%; order: 3; margin: 0; }
+  .sens .bt { flex: 1 1 0; }
+  #btn-reglages span { display: none; }
+  #btn-reglages { padding: 0; }
+}
+@media (max-width: 510px) {
+  .suite-nav .lien-compass span { display: none; }
+  .suite-nav .lien-compass { padding: 0; }
+  .commandes > .bt { padding-inline: 9px; font-size: 14px; gap: 5px; }
+  .commandes > .bt .ico { width: 18px; height: 18px; }
+  .sens .bt { font-size: 14px; padding-inline: 6px; }
+  .vue { padding-inline: 8px; }
+}
+@media (max-width: 350px) {
+  .commandes > .bt:not(#btn-reglages) .ico { display: none; }
+  .sens .ico { display: none; }
+}
+
+/* À la verticale, quatre mots courts vont par deux. */
+@media (orientation: portrait), (max-height: 520px) {
+  [data-sens="mot"] .choix[data-n="4"]:not(.une-colonne) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- Écran large ---- */
+@media (orientation: landscape) and (min-width: 560px) {
+  .vue-question, [data-sens="image"] .vue-question {
+    gap: 12px 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "carte choix" "barre pied";
+  }
+  [data-sens="mot"] .choix { align-content: center; }
+  .carte .mot { font-size: 40px; }
+}
+@media (orientation: landscape) and (min-width: 560px) and (min-height: 521px) {
+  .choix { gap: 14px; }
+  .choix-mot { min-height: 76px; grid-template-columns: 64px minmax(0, 1fr); }
+  .choix-mot .dessin { width: 64px; height: 64px; }
+  .choix-mot .mot { font-size: 34px; }
+}
+/* Couché sur un téléphone : une seule rangée de commandes, et « Suivant »
+   rejoint « Écouter » pour laisser toute la hauteur aux réponses. */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  .entete { padding-block: calc(var(--safe-haut) + 2px) 0; }
+  .commandes { padding-block: 2px 4px; flex-wrap: nowrap; }
+  .sens { flex: 0 1 auto; order: 1; }
+  .sens .ico { display: none; }
+  #btn-reglages span { display: none; }
+  .vue { padding-block: 6px calc(var(--safe-bas) + 6px); }
+  .vue-question, [data-sens="image"] .vue-question {
+    gap: 6px 10px;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: minmax(90px, 1fr) auto;
+    grid-template-areas: "carte carte choix" "barre pied choix";
+  }
+  .carte .mot { font-size: 30px; }
+  .choix { gap: 6px; }
+  .pied .bt { padding-inline: 10px; min-height: 44px; }
+  .barre { gap: 8px; }
+  .ronds { gap: 4px; }
+  .ronds i { width: 11px; height: 11px; }
+  .ronds .ici { border-width: 3px; }
+}
+
+/* ---- Le jeu Lettres ---- */
+.cases { display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 4px; }
+.case { flex: 1 1 0; max-width: 56px; height: 54px; display: grid; place-items: center; border: 2px dashed var(--ui-bouton-bord-fort); border-radius: 10px; background: var(--plateau); color: var(--ui-modele); letter-spacing: 0; }
+.case.ici { border: 3px solid var(--ui-choisi); }
+.case.posee { border-style: solid; color: var(--ui-texte); }
+.case.fixe { border-color: var(--ui-juste); }
+.case.revient { border-style: dashed; border-color: var(--ui-bouton-bord-fort); color: var(--ui-texte-doux); }
+.signe { flex: none; }
+.tas { display: flex; flex-wrap: wrap; justify-content: center; align-content: start; gap: 6px; }
+.lettre { width: 56px; height: 56px; padding: 0; border: 2px solid var(--ui-bouton-bord-fort); border-radius: 12px; background: var(--ui-bouton); letter-spacing: 0; }
+.prise { visibility: hidden; }
+.lettre.prise.entouree { visibility: visible; color: transparent; background: none; border-color: transparent; }
+.pied > .bt { grid-area: 1 / 1; }
+.pied > .bt:not(.plein) { min-height: 52px; }
+.bt[aria-disabled="true"] { opacity: .45; }
+[data-jeu="lettres"] .choix { align-content: center; }
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  [data-jeu="lettres"] .vue-question {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, .8fr);
+    grid-template-rows: minmax(90px, 1fr) auto;
+    grid-template-areas: "carte choix choix" "barre barre pied";
+  }
+  [data-jeu="lettres"] .case { height: 46px; }
+  .tas { gap: 4px; }
+}
+
+/* ---- Le choix du jeu, sur téléphone : sa propre rangée ---- */
+@media (max-width: 560px) {
+  .entete { flex-wrap: wrap; row-gap: 2px; padding-bottom: 0; }
+  .jeux { order: 3; flex: 1 0 100%; margin: 0; gap: 4px; }
+  .jeu { flex: 1 1 0; padding-inline: 4px; }
+  .commandes { padding-block: 4px; gap: 4px 6px; }
+}
+/* Peu de hauteur : quatre longs mots doivent encore tenir. */
+@media (max-width: 560px) and (max-height: 720px) {
+  .entete { padding-top: calc(var(--safe-haut) + 3px); }
+  .vue-question { gap: 6px; padding-block: 6px calc(var(--safe-bas) + 6px); grid-template-rows: minmax(90px, 1fr) auto auto auto; }
+  .vue-question .choix { gap: 6px; }
+  .pied .bt.plein, .pied > .bt:not(.plein) { min-height: 48px; }
+}
+
+/* ---- « Mes mots » ---- */
+.mot { overflow-wrap: break-word; }
+.carte .mot, .fiche .mot { overflow-wrap: anywhere; }
+.carte-liste { overflow-wrap: anywhere; }
+.carte-liste > .ico { width: 72px; height: 72px; padding: 16px; }
+.panneau-pied { flex: none; display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--ui-bord); }
+.panneau-pied .plein { margin-left: auto; }
+.panneau-corps h3 { margin: 18px 0 8px; font-size: 17px; }
+.panneau-corps > .aide:first-child { margin: 0 0 12px; font-size: 15px; }
+.panneau-corps .note { color: var(--ui-choisi); font-weight: 600; }
+.rangee { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mes-listes { display: grid; gap: 8px; }
+.ma-liste { display: flex; gap: 8px; }
+.carte-ligne { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px; border: 2px solid var(--ui-bouton-bord); border-radius: 14px; background: var(--ui-bouton); text-align: left; font-size: 16px; }
+.carte-ligne[aria-pressed="true"] { border-color: var(--ui-choisi); box-shadow: inset 0 0 0 1px var(--ui-choisi); }
+.carte-ligne .textes { min-width: 0; overflow-wrap: anywhere; }
+.carte-ligne strong, .carte-ligne small { display: block; }
+.carte-ligne small { font-size: 14px; color: var(--ui-texte-fort); }
+.apercu { flex: none; display: grid; grid-template-columns: 34px 34px; gap: 3px; }
+.apercu .dessin { width: 34px; height: 34px; background: var(--carte); border-radius: 6px; }
+.champ input, .choisi input, .recherche input, .menu {
+  width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; font-size: 16px; font-weight: 500;
+  color: var(--ui-texte); background: var(--fond); border: 1px solid var(--ui-bouton-bord-fort); border-radius: 10px;
+}
+.champ input { display: block; margin-top: 4px; }
+.choisis { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.choisis > .aide { grid-column: 1 / -1; margin: 0; }
+.choisi { position: relative; display: grid; gap: 6px; padding: 6px; border: 1px solid var(--ui-bouton-bord); border-radius: 12px; }
+.choisi .dessin { height: 84px; background: var(--carte); border-radius: 8px; }
+.choisi .bt { position: absolute; top: 0; right: 0; padding: 0; border-radius: 12px; }
+.onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.onglets .bt { padding-inline: 4px; }
+.menu { margin-bottom: 10px; }
+.recherche { display: flex; gap: 8px; }
+.recherche input { flex: 1; }
+/* Sur téléphone, « Mes mots » s'ouvre depuis « Listes » : la rangée est pleine. */
+@media (max-width: 510px) { #btn-mes-mots { display: none; } }
+
+/* ---- Panier et Combien ---- */
+
+.objet { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; padding: 3px; border: 2px solid var(--carte-bord); border-radius: 10px; background: var(--carte); color: var(--carte-encre); }
+.objet .dessin, .carte .objet .dessin { width: 100%; height: 100%; }
+/* Le rang ou la coche : jamais la couleur seule. */
+.objet[data-rang] { border: 3px solid #1D5FB8; padding: 2px; }
+.objet[data-rang]::after { content: attr(data-rang); position: absolute; top: -5px; right: -5px; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; background: #1D5FB8; color: #fff; font-size: 14px; font-weight: 800; line-height: 22px; text-align: center; }
+
+.points { flex: none; display: grid; grid-template-columns: repeat(5, 6px); grid-auto-rows: 6px; gap: 2px; align-content: center; }
+.points i { border-radius: 50%; background: currentColor; }
+.points .suite { transform: translateY(3px); }
+.points.de { grid-template: repeat(3, 9px) / repeat(3, 9px); gap: 3px; }
+
+.quantite { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 1px; align-items: stretch; }
+.quantite .dessin { width: 100%; height: 100%; flex: none; }
+
+[data-jeu="panier"] .vue-question { grid-template-rows: auto auto minmax(min-content, 1fr) auto; }
+[data-jeu="panier"] .carte { container-type: normal; min-height: min-content; padding: 6px 10px; }
+[data-jeu="panier"] .carte.trouvee { padding: 4px 8px; }
+.demande { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.demande-titre { margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
+.demande-titre.constat { font-weight: 800; }
+.demande-ligne { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.demande-ligne .dessin { flex: none; width: 44px; height: 44px; }
+.carte .demande-ligne .mot { visibility: visible; flex: 0 1 auto; }
+
+[data-jeu="panier"] .choix { grid-template-rows: minmax(min-content, 1fr) auto; min-height: 0; align-items: center; }
+.panier {
+  position: relative; display: grid; gap: 6px; width: 100%; height: 100%; max-width: 560px; margin-inline: auto; padding: 10px;
+  max-height: calc(var(--rangs) * 92px + 20px);
+  grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(var(--rangs), minmax(44px, 1fr));
+  border: 3px solid #A8793B; border-top-width: 9px; border-radius: 8px 8px 26px 26px;
+  background: repeating-linear-gradient(90deg, rgba(168, 121, 59, .22) 0 14px, rgba(168, 121, 59, .1) 14px 28px);
+}
+.place { min-width: 0; min-height: 0; border-radius: 10px; }
+.place.dessinee { outline: 2px dashed var(--ui-texte-fort); outline-offset: -1px; }
+.repondu .panier .objet:not(.juste) { opacity: 1; }
+.modele-place { width: 100%; height: 100%; padding: 6px; opacity: .35; }
+.reserve-objets { display: grid; gap: 6px; }
+.reserve-rangee { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.reserve-rangee .objet { width: 60px; height: 60px; }
+[data-niveau="3"] .reserve-rangee .objet, [data-niveau="4"] .reserve-rangee .objet { width: 46px; height: 46px; }
+
+.compter { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.objets { flex: 1 1 auto; min-height: min-content; width: 100%; max-width: 480px; display: grid; gap: 5px; }
+[data-jeu="combien"] .carte { container-type: normal; min-height: min-content; }
+/* En bas, Ã  cÃ´tÃ© du nombre : en haut, elle cacherait un objet. */
+[data-jeu="combien"] .carte.trouvee::after { top: auto; bottom: 6px; }
+[data-jeu="combien"] .vue-question { grid-template-rows: minmax(min-content, 1fr) auto auto auto; }
+/* Dix, puis le reste : l'écart se voit. */
+.objets .suite { transform: translateY(5px); }
+[data-niveau="4"] .objets { padding-bottom: 5px; }
+.carte .demande-combien { margin: 0; visibility: visible; font-size: 28px; }
+[data-jeu="combien"] .choix { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; }
+[data-jeu="combien"] .choix[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choix-nombre { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-height: 56px; padding: 6px; border: 2px solid var(--ui-bouton-bord-fort); border-radius: 14px; background: var(--plateau); color: var(--ui-texte); }
+.choix-nombre .mot { font-size: 30px; letter-spacing: 0; }
+.choix-nombre .points { visibility: hidden; }
+.modele .choix-nombre .points, .choix-nombre.revelee .points { visibility: visible; }
+[data-niveau="1"] .choix-nombre, [data-niveau="2"] .choix-nombre { flex-direction: column; gap: 4px; }
+.choix-nombre.juste { border: 4px solid var(--ui-juste); padding: 4px; }
+.choix-nombre.juste::after { top: -9px; right: -5px; width: 26px; height: 26px; }
+.choix-nombre.retrait { border-style: dashed; border-color: var(--ui-bouton-bord); background: transparent; color: var(--ui-texte-doux); }
+
+@media (max-width: 760px) {
+  #nombres { flex: 0 1 auto; order: 1; }
+  .suite-nav .lien-compass span { display: none; }
+  .suite-nav .lien-compass { padding: 0; }
+}
+
+/* Quatre jeux : l'en-tête passe plus tôt sur deux rangées. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .entete { flex-wrap: wrap; row-gap: 2px; padding-bottom: 0; }
+  .jeux { order: 3; flex: 1 0 100%; margin: 0; gap: 4px; }
+  .jeu { flex: 1 1 0; padding-inline: 4px; }
+}
+@media (max-width: 700px) and (orientation: landscape) and (min-width: 561px) {
+  .jeux { margin-left: 2px; gap: 2px; }
+  .jeu { padding-inline: 8px; }
+}
+@media (max-width: 620px) and (orientation: landscape) and (min-width: 561px) { .entete .suite-name span { display: none; } }
+
+/* Peu de place : les points passent sous le nombre, jamais un mot coupé. */
+@media (max-width: 350px), (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  [data-jeu="combien"] .choix-nombre { flex-direction: column; gap: 2px; padding: 4px; }
+  [data-jeu="combien"] .choix-nombre.juste { padding: 2px; }
+  [data-jeu="combien"] .choix-nombre .mot { font-size: 28px; }
+  /* Hauteur fixe : des points cachés ne doivent pas trahir le nombre. */
+  .points:not(.de) { grid-template-columns: repeat(5, 4px); grid-auto-rows: 4px; min-height: 24px; }
+}
+/* Téléphone couché : tout ce qu'on compte ou qu'on déplace prend la hauteur. */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  [data-jeu="combien"] .vue-question {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    grid-template-areas: "carte barre" "carte choix" "carte pied";
+  }
+  [data-jeu="combien"] .carte { padding: 4px 8px; }
+  .carte .demande-combien { font-size: 28px; line-height: 1.1; }
+  .compter { gap: 2px; }
+  [data-jeu="panier"] .vue-question {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 2fr);
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
+    grid-template-areas: "carte choix" "barre choix" "pied choix";
+  }
+  [data-jeu="panier"] .carte .mot { font-size: 28px; line-height: 1.1; }
+  .demande-ligne { gap: 6px; }
+  [data-niveau="2"] .demande-ligne .dessin { display: none; }
+  [data-jeu="panier"] .choix { grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; gap: 10px; }
+  .reserve-objets { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 148px; }
+  .reserve-rangee { display: contents; }
+  .reserve-rangee .objet { width: 46px; height: 46px; }
+}
+
+@media (min-width: 351px) and (max-width: 430px) {
+  [data-niveau="4"] .choix-nombre { gap: 5px; padding: 4px; }
+  [data-niveau="4"] .choix-nombre.juste { padding: 2px; }
+  [data-niveau="4"] .choix-nombre .mot { font-size: 28px; }
+  [data-niveau="4"] .points { grid-template-columns: repeat(5, 5px); grid-auto-rows: 5px; }
+}
+
+/* L'image suit sa case ; sa taille d'origine ne doit pas l'agrandir. */
+.objet .dessin { position: relative; }
+.objet .dessin img { position: absolute; inset: 0; }
+@media (orientation: landscape) and (min-width: 560px) and (min-height: 521px) {
+  [data-jeu="panier"] .vue-question, [data-jeu="combien"] .vue-question { grid-template-rows: minmax(min-content, 1fr) auto; }
+  [data-jeu="panier"] .carte { display: grid; align-content: center; }
+  .demande { gap: 12px; }
+  .demande-titre { font-size: 22px; }
+  .demande-ligne .dessin { width: 96px; height: 96px; }
+  .reserve-rangee .objet { width: 72px; height: 72px; }
+  .objets { max-width: 560px; }
+}
+/* « Retirer » à côté de « J'ai fini » ; « Suivant » prend toute la rangée. */
+[data-jeu="panier"] .pied { grid-template-columns: auto minmax(0, 1fr); gap: 8px; width: min(100%, 460px); justify-self: center; }
+[data-jeu="panier"] .pied > .bt { width: 100%; grid-area: 1 / 1; }
+[data-jeu="panier"] .pied > .bt.plein { grid-area: 1 / 2; }
+[data-jeu="panier"] .pied > .bt.plein:last-child { grid-area: 1 / 1 / 2 / 3; }
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  [data-jeu="panier"] .pied { gap: 6px; }
+  [data-jeu="panier"] .pied > .bt { padding-inline: 8px; min-height: 48px; }
+  [data-jeu="panier"] .pied > .bt:not(:last-child) .ico { display: none; }
+}
+
+/* Listes, Mes mots, puis ce qu'il faut trouver. Sur téléphone droit, ce choix
+   garde sa propre rangée. */
+@media (min-width: 761px), (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  #sens { order: 0; margin: 0 6px; }
+}
+
+/* Largeurs moyennes : tout tient sur une rangée, les mots avant les icônes. */
+@media (min-width: 761px) and (max-width: 960px), (orientation: landscape) and (min-width: 560px) and (max-width: 960px) and (max-height: 520px) {
+  .commandes .bt:not(#btn-reglages) .ico, #btn-reglages span { display: none; }
+  #btn-reglages { padding: 0; }
+  .commandes .bt { white-space: nowrap; }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 760px) and (max-height: 520px) {
+  .commandes > .bt:not(#btn-reglages), #sens .bt { padding-inline: 8px; font-size: 14px; }
+  #sens { margin-inline: 0; }
+}
+
+.reprise { display: flex; margin-top: 10px; }
+
+/* Ni « 7 » ni « sept » ici : seuls, ils ressemblaient à des noms de jeux. */
+#nombres { align-items: center; }
+#nombres .bt { min-width: 44px; white-space: nowrap; }
+.titre-nombres { font-size: 15px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 760px) {
+  #nombres { gap: 5px; margin-left: 4px; }
+  #nombres .bt { padding-inline: 9px; }
+  .titre-nombres { font-size: 14px; }
+}
+
+@media (max-width: 350px) {
+  #nombres { gap: 4px; margin-left: 0; }
+  #nombres .bt { padding-inline: 5px; font-size: 15px; }
+  .titre-nombres { font-size: 13px; }
+}
+
+/* Téléphone droit : les deux boutons se comprennent sans leur titre. */
+@media (max-width: 510px) {
+  .titre-nombres { display: none; }
+  #nombres .bt { font-size: 14px; }
+}
+@media (max-width: 350px) { #nombres .bt { font-size: 13px; } }
+
+[hidden] { display: none !important; }
