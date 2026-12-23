@@ -13,6 +13,7 @@
     debit: ['normal', 'pose'],
     ecriture: ['minuscules', 'majuscules'],
     longueur: ['5', '3', '10'],
+    ouverture: ['menu', 'jeu'],
     confort: ['oui', 'non'],
     theme: ['appareil', 'clair', 'sombre']
   };
@@ -30,6 +31,7 @@
     const c = Memoire.lire('choix');
     const niveaux = c.niveaux && typeof c.niveaux === 'object' ? c.niveaux : {};
     choix.liste = Mots.liste(c.liste) ? c.liste : 'manger';
+    choix.jeu = parmi(c.jeu, ['mots', 'lettres', 'panier', 'combien']);
     choix.sens = parmi(c.sens, ['mot', 'image']);
     choix.nombres = parmi(c.nombres, ['chiffres', 'lettres']);
     choix.niveaux = {};

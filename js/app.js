@@ -9,22 +9,35 @@
   const { el, icone } = Serie;
   const ORDRE = ['mots', 'lettres', 'panier', 'combien'].filter(c => Jeux[c]);
   const NIVEAUX = ['Avec modèle', 'Avec aide', 'Sans aide', 'Difficile'];
-  let cle = '', instance = null;
+  let cle = '', instance = null, enPause = false;
 
   function choisirJeu(nouveau) {
     if (instance) instance.arreter();
     cle = nouveau;
+    Reglages.choix.jeu = cle;
+    Reglages.garderChoix();
     $('scene').textContent = '';
     delete $('scene').dataset.sens;
     delete $('scene').dataset.niveau;
     $('scene').dataset.jeu = cle;
-    instance = Jeux[cle].creer($('scene'), { autreChose: Jeux[cle].sansListe ? ouvrirJeux : ouvrirListes });
+    instance = Jeux[cle].creer($('scene'), { autreChose: Jeux[cle].sansListe ? Menu.revenir : ouvrirListes });
     document.querySelectorAll('.jeu').forEach(b => b.setAttribute('aria-pressed', b.dataset.cle === cle));
     $('sens').hidden = !Jeux[cle].sens;
     $('nombres').hidden = !Jeux[cle].sansListe;
     ['btn-listes', 'btn-mots', 'btn-mes-mots'].forEach(id => { $(id).hidden = !!Jeux[cle].sansListe; });
     majCommandes();
     instance.nouvelle();
+  }
+
+  /* Une carte du menu. Le même jeu reprend là où on l'a laissé : toucher le
+     logo par erreur ne fait rien perdre. Une série finie recommence. */
+  function entrer(c) {
+    const reprendre = enPause && c === cle;
+    enPause = false;
+    Menu.fermer();
+    if (reprendre) { $('scene').querySelector('.vue:not([hidden])').focus({ preventScroll: true }); return; }
+    if (document.activeElement) document.activeElement.blur();
+    choisirJeu(c);
   }
 
   function selecteur() {
@@ -82,23 +95,6 @@
     choisie.scrollIntoView({ block: 'nearest' });
   }
 
-  /* « Autre chose » dans Panier et Combien : pas de liste, donc un autre jeu. */
-  function ouvrirJeux() {
-    const zone = $('choix-jeux');
-    zone.textContent = '';
-    ORDRE.forEach(c => {
-      const b = el('button', 'ligne-niveau'), textes = el('span', 'textes');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', c === cle);
-      textes.append(el('strong', '', Jeux[c].nom), el('small', '', Jeux[c].description));
-      b.append(textes);
-      b.addEventListener('click', () => { $('panneau-jeux').close(); choisirJeu(c); });
-      zone.append(b);
-    });
-    $('panneau-jeux').showModal();
-    zone.firstChild.focus();
-  }
-
   function ouvrirNiveaux() {
     const zone = $('choix-niveaux');
     zone.textContent = '';
@@ -151,13 +147,18 @@
     ['click', 'keydown'].forEach(t => document.addEventListener(t, Voix.amorcer, { capture: true }));
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
-      instance.touche(e);
+      if (!Menu.ouvert()) instance.touche(e);
     });
-    new ResizeObserver(() => { if (instance) instance.disposer(); }).observe($('scene'));
+    new ResizeObserver(() => { if (instance && !Menu.ouvert()) instance.disposer(); }).observe($('scene'));
 
     selecteur();
     const demande = new URLSearchParams(global.location.search).get('jeu');
-    choisirJeu(ORDRE.includes(demande) ? demande : 'mots');
+    /* Un lien direct ouvre son jeu. Sinon c'est le menu, sauf réglage contraire.
+       « Autre chose » y ramène aussi dans Panier et Combien, qui n'ont pas de liste. */
+    Menu.brancher(ORDRE, entrer, () => { enPause = !!instance && instance.quitter(); });
+    if (ORDRE.includes(demande)) entrer(demande);
+    else if (Reglages.valeurs.ouverture === 'jeu') entrer(Reglages.choix.jeu);
+    else Menu.montrer();
   }
 
   demarrer();

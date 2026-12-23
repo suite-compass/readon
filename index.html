@@ -13,9 +13,9 @@
      modifié change de numéro. app.css vient après suite.css, qu'on ne
      modifie jamais : l'accent de Read'On est déclaré dans app.css. -->
 <link rel="stylesheet" href="suite.css?v=1">
-<link rel="stylesheet" href="css/app.css?v=22">
+<link rel="stylesheet" href="css/app.css?v=23">
 </head>
-<body>
+<body class="au-menu">
 <dialog class="suite-dialog" id="suite-about" aria-labelledby="suite-title">
   <div class="suite-heading"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-propos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A66A00"/><stop offset="1" stop-color="#F2C230"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-propos)"/><rect x="6.5" y="5" width="19" height="15.5" rx="4" fill="#fff"/><path d="M11.6 17.2 16 8.2l4.4 9M13.3 14.2h5.4" fill="none" stroke="#A66A00" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.6" cy="25" r="2" fill="#fff"/><circle cx="16" cy="25" r="2" fill="#fff"/><circle cx="22.4" cy="25" r="2" fill="#fff"/></svg><h2 id="suite-title">Read’On</h2><button class="suite-close" type="button" data-fermer aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <p>Entraîne-toi à lire les mots du quotidien et à compter, à ton niveau et à ton rythme. Tu peux ajouter tes propres mots et tes photos.</p>
@@ -24,7 +24,7 @@
 </dialog>
 
 <header class="entete suite-bar">
-  <h1 class="suite-name"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-readon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A66A00"/><stop offset="1" stop-color="#F2C230"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-readon)"/><rect x="6.5" y="5" width="19" height="15.5" rx="4" fill="#fff"/><path d="M11.6 17.2 16 8.2l4.4 9M13.3 14.2h5.4" fill="none" stroke="#A66A00" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.6" cy="25" r="2" fill="#fff"/><circle cx="16" cy="25" r="2" fill="#fff"/><circle cx="22.4" cy="25" r="2" fill="#fff"/></svg><span>Read’On</span></h1>
+  <h1 class="suite-name"><button type="button" id="btn-logo" aria-label="Read’On, revenir au menu" title="Revenir au menu"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-readon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A66A00"/><stop offset="1" stop-color="#F2C230"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-readon)"/><rect x="6.5" y="5" width="19" height="15.5" rx="4" fill="#fff"/><path d="M11.6 17.2 16 8.2l4.4 9M13.3 14.2h5.4" fill="none" stroke="#A66A00" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.6" cy="25" r="2" fill="#fff"/><circle cx="16" cy="25" r="2" fill="#fff"/><circle cx="22.4" cy="25" r="2" fill="#fff"/></svg><span>Read’On</span></button></h1>
   <nav class="jeux" id="jeux" aria-label="Choisir un jeu" hidden></nav>
   <div class="suite-nav"><a class="lien-compass" href="https://suite-compass.github.io/" aria-label="Com’Pass, accueil des applications" title="Retour à Com’Pass"><svg class="app-logo" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><defs><linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg><span>Com’Pass</span></a><button type="button" class="suite-info" id="suite-info" aria-haspopup="dialog" aria-label="À propos" title="À propos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v.3M10 11h2v6m-2 0h4"/></svg><span>À propos</span></button><button type="button" id="btn-theme" aria-label="Passer en thème clair"><svg id="icone-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.7 4.7l2.2 2.2M17.1 17.1l2.2 2.2M19.3 4.7l-2.2 2.2M6.9 17.1l-2.2 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg id="icone-lune" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" fill="currentColor"/></svg></button></div>
 </header>
@@ -48,7 +48,11 @@
   </div>
 </div>
 
-<main class="scene" id="scene"></main>
+<main id="menu" aria-labelledby="titre-menu">
+  <h2 id="titre-menu" tabindex="-1">Que veux-tu faire ?</h2>
+  <ul class="menu-cartes" id="menu-cartes"></ul>
+</main>
+<main class="scene" id="scene" hidden></main>
 <div class="cache" id="annonce" role="status"></div>
 
 <dialog class="panneau" id="panneau-listes" aria-labelledby="titre-listes">
@@ -65,11 +69,6 @@
   <div class="panneau-tete"><h2 id="titre-mes-mots">Mes mots</h2><button class="suite-close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="panneau-corps"></div>
   <div class="panneau-pied"></div>
-</dialog>
-
-<dialog class="panneau etroit" id="panneau-jeux" aria-labelledby="titre-jeux">
-  <div class="panneau-tete"><h2 id="titre-jeux">Autre chose</h2><button class="suite-close" type="button" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-  <div class="panneau-corps lignes-niveaux" id="choix-jeux"></div>
 </dialog>
 
 <dialog class="panneau etroit" id="panneau-voir" aria-label="Voir le mot">
@@ -110,6 +109,11 @@
       <label><input type="radio" name="longueur" value="10"><span>10</span></label>
     </div>
     </fieldset>
+    <fieldset class="groupe"><legend>À l’ouverture</legend><div class="segments">
+      <label><input type="radio" name="ouverture" value="menu"><span>Le menu</span></label>
+      <label><input type="radio" name="ouverture" value="jeu"><span>Le dernier jeu</span></label>
+    </div>
+    <p class="aide">Touche le logo Read’On pour revenir au menu.</p></fieldset>
     <fieldset class="groupe"><legend>Confort visuel</legend><div class="segments">
       <label><input type="radio" name="confort" value="oui"><span>Activé</span></label>
       <label><input type="radio" name="confort" value="non"><span>Désactivé</span></label>
@@ -138,12 +142,13 @@
 <script src="js/voix.js?v=4"></script>
 <script src="js/images.js?v=4"></script>
 <script src="js/mots.js?v=2"></script>
-<script src="js/reglages.js?v=3"></script>
-<script src="js/serie.js?v=6"></script>
-<script src="js/jeu-mots.js?v=4"></script>
-<script src="js/jeu-lettres.js?v=4"></script>
-<script src="js/jeu-nombres.js?v=4"></script>
+<script src="js/reglages.js?v=4"></script>
+<script src="js/serie.js?v=7"></script>
+<script src="js/jeu-mots.js?v=5"></script>
+<script src="js/jeu-lettres.js?v=5"></script>
+<script src="js/jeu-nombres.js?v=5"></script>
+<script src="js/menu.js?v=1"></script>
 <script src="js/mes-mots.js?v=3"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

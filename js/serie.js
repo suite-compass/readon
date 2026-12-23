@@ -94,6 +94,22 @@
     return serie;
   }
 
+  /* L'image d'un jeu, pour le menu : un dessin fait ici, et des pictogrammes
+     posés dessus. Sans Internet, il reste le dessin, les mots et les nombres.
+     pictos : [[numéro, x, y, côté], …], dans un cadre de 480 × 340. */
+  const L = 480, H = 340;
+  function illustration(dessin, pictos) {
+    const cadre = el('span', 'illustration');
+    cadre.innerHTML = '<svg viewBox="0 0 ' + L + ' ' + H + '" aria-hidden="true" focusable="false">' + dessin + '</svg>';
+    pictos.forEach(([p, x, y, c]) => {
+      const d = Images.poser(p, cadre);
+      d.style.cssText = 'left:' + x / L * 100 + '%;top:' + y / H * 100 + '%;width:' + c / L * 100 + '%;height:' + c / H * 100 + '%';
+    });
+    return cadre;
+  }
+  const rect = (x, y, l, h, plus) => '<rect x="' + x + '" y="' + y + '" width="' + l + '" height="' + h + '" rx="14" ' + plus + '/>';
+  const texte = (t, x, y, taille) => '<text class="mot" x="' + x + '" y="' + y + '" style="font-size:' + taille + 'px">' + t + '</text>';
+
   function creer(hote, jeu) {
     let plan = [], rang = 0, jeton = 0, finie = false, essais = 0;
     let q = null, suivante = null, aRevoir = [], derniers = [];
@@ -369,6 +385,14 @@
     return {
       nouvelle, reussi, rate, direDebut,
       arreter() { jeton++; q = null; Voix.taire(); },
+      /* On part au menu. Rend vrai si on peut revenir où on en était. Sinon, la
+         série est arrêtée : une question qui finit de charger parlerait seule. */
+      quitter() {
+        Voix.taire();
+        if (vue === 'question' ? q : vue === 'page' && (q || !pageMots.retour)) return true;
+        jeton++; q = null;
+        return false;
+      },
       touche, disposer, pageMots,
       /* Pendant que la question suivante se charge, l'ancienne est encore à
          l'écran : la toucher ne doit pas répondre à la place de la nouvelle. */
@@ -377,5 +401,5 @@
     };
   }
 
-  global.Serie = { creer, el, icone, bouton, melanger, tirerSerie, tirerPlace };
+  global.Serie = { creer, el, icone, bouton, melanger, tirerSerie, tirerPlace, illustration, outils: { rect, texte } };
 })(window);

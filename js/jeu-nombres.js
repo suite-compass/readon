@@ -321,7 +321,8 @@
     /* Changer de niveau ou de jeu pendant le compte l'arrête. */
     return Object.assign({}, serie, {
       nouvelle(encore) { arreterCompte(); return serie.nouvelle(encore); },
-      arreter() { arreterCompte(); serie.arreter(); }
+      arreter() { arreterCompte(); serie.arreter(); },
+      quitter() { arreterCompte(); return serie.quitter(); }
     });
   }
 
@@ -446,10 +447,30 @@
     return serie;
   }
 
+  /* Les images du menu. Trois pommes à mettre, deux sont déjà là. */
+  function imagePanier() {
+    const { rect, texte } = Serie.outils, X = [84, 192, 300];
+    return Serie.illustration(
+      texte('3 pommes', 240, 76, 54) +
+      '<path class="panier-fond" d="M44 122h392v150a44 44 0 0 1-44 44H88a44 44 0 0 1-44-44z"/><path class="panier-bord" d="M36 122h408"/>' +
+      X.map(x => rect(x, 160, 96, 110, 'class="vide"')).join(''),
+      [[2462, 88, 169, 88], [2462, 196, 169, 88]]);
+  }
+
+  /* Trois ballons, et trois nombres à choisir. */
+  function imageCombien() {
+    const { rect, texte } = Serie.outils;
+    return Serie.illustration(
+      rect(18, 20, 444, 180, 'class="carte-blanche"') +
+      [2, 3, 4].map((n, i) => rect(18 + i * 152, 220, 140, 100, 'class="carte-mot"') + texte(n, 88 + i * 152, 291, 62)).join(''),
+      [[2269, 36, 45, 130], [2269, 175, 45, 130], [2269, 314, 45, 130]]);
+  }
+
   global.Jeux = global.Jeux || {};
   global.Jeux.panier = {
     nom: 'Panier',
-    description: 'Mettre la bonne quantité dans le panier',
+    description: 'Mettre la bonne quantité dans le panier.',
+    image: imagePanier,
     statique: true,
     sansListe: true,
     niveaux: [
@@ -462,7 +483,8 @@
   };
   global.Jeux.combien = {
     nom: 'Combien',
-    description: 'Compter et trouver le nombre',
+    description: 'Compter, puis trouver le nombre.',
+    image: imageCombien,
     statique: true,
     sansListe: true,
     niveaux: [

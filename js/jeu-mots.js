@@ -179,10 +179,21 @@
     return serie;
   }
 
+  /* L'image du menu : un dessin, et deux mots. */
+  function image() {
+    const { rect, texte } = Serie.outils;
+    return Serie.illustration(
+      rect(18, 48, 210, 244, 'class="carte-blanche"') +
+      rect(246, 74, 216, 84, 'class="carte-mot"') + texte('pain', 354, 131, 46) +
+      rect(246, 182, 216, 84, 'class="carte-mot"') + texte('pomme', 354, 236, 46),
+      [[2462, 33, 80, 180]]);
+  }
+
   global.Jeux = global.Jeux || {};
   global.Jeux.mots = {
     nom: 'Mots',
-    description: 'Trouver le bon mot ou la bonne image',
+    description: 'Trouver le mot qui va avec l’image.',
+    image,
     statique: true,
     sens: true,
     niveaux: [

@@ -13,6 +13,11 @@ Read'On fait partie de la suite [Com'Pass](https://suite-compass.github.io/).
 - **Panier** : mettre la bonne quantité dans le panier.
 - **Combien** : compter, puis trouver le nombre.
 
+Read'On s'ouvre sur un menu : une carte par jeu, avec une image et une phrase, qui
+peut être lue à voix haute. Le logo Read'On y ramène à tout moment, et le jeu en
+cours attend là où on l'a laissé. Dans **Réglages**, **À l'ouverture** permet
+d'arriver directement dans le dernier jeu.
+
 Une série compte cinq questions, puis elle s'arrête. Rien n'avance tout seul :
 on touche **Suivant** quand on est prêt. Si la réponse n'est pas la bonne, on
 peut essayer encore, et l'aide arrive au deuxième essai.
@@ -74,6 +79,7 @@ Du HTML, du CSS et du JavaScript simples, sans construction ni bibliothèque.
 | `js/serie.js` | le déroulement commun aux quatre jeux |
 | `js/jeu-mots.js`, `js/jeu-lettres.js` | Mots et Lettres |
 | `js/jeu-nombres.js` | Panier et Combien |
+| `js/menu.js` | le menu d'ouverture |
 | `js/mes-mots.js` | les listes personnelles |
 | `js/reglages.js`, `js/app.js` | les réglages et l'assemblage |
 

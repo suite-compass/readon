@@ -230,10 +230,23 @@
     return serie;
   }
 
+  /* L'image du menu : un mot commencé, et les lettres qui restent. */
+  function image() {
+    const { rect, texte } = Serie.outils, X = [73, 159, 245, 331];
+    return Serie.illustration(
+      rect(168, 8, 144, 136, 'class="carte-blanche"') +
+      X.map((x, i) => rect(x, 156, 76, 80, 'class="' + (i < 2 ? 'carte-mot' : 'vide') + '"')).join('') +
+      texte('c', 111, 211, 50) + texte('h', 197, 211, 50) +
+      rect(159, 250, 76, 80, 'class="etiquette"') + texte('t', 197, 305, 50) +
+      rect(245, 250, 76, 80, 'class="etiquette"') + texte('a', 283, 305, 50),
+      [[7114, 180, 16, 120]]);
+  }
+
   global.Jeux = global.Jeux || {};
   global.Jeux.lettres = {
     nom: 'Lettres',
-    description: 'Construire le mot lettre par lettre',
+    description: 'Construire un mot, lettre par lettre.',
+    image,
     statique: true,
     niveaux: [
       'Le mot est écrit dans les cases.',
