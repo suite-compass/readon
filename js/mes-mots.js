@@ -31,11 +31,13 @@
     publier();
   }
 
-  /* Ces deux dessins montraient un objet, une poêle et un lit, et non la pièce.
+  /* Ces dessins montraient un objet (poêle, lit, marteau, croix) et non le lieu.
      Les listes déjà créées suivent, sans toucher à un mot ou une photo changés. */
+  const REMPLACES = { cuisine: [5965, 33070], chambre: [5988, 33068], atelier: [6225, 24645], infirmerie: [9918, 38878] };
+
   function aJour(m) {
-    const p = m.m === 'cuisine' && m.p === 5965 ? 33070 : m.m === 'chambre' && m.p === 5988 ? 33068 : 0;
-    return p ? Object.assign({}, m, { p }) : m;
+    const r = Object.prototype.hasOwnProperty.call(REMPLACES, m.m) && REMPLACES[m.m];
+    return r && m.p === r[0] ? Object.assign({}, m, { p: r[1] }) : m;
   }
 
   function difficulte(mot) {
