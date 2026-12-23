@@ -27,8 +27,15 @@
     listes = (Array.isArray(garde) ? garde : [])
       .filter(l => l && typeof l.id === 'string' && /^m[a-z0-9]+$/.test(l.id) && typeof l.nom === 'string' &&
         Array.isArray(l.mots) && !ids.has(l.id) && ids.add(l.id))
-      .map(l => ({ id: l.id, nom: l.nom, mots: l.mots.filter(motValide).slice(0, MAX_MOTS) }));
+      .map(l => ({ id: l.id, nom: l.nom, mots: l.mots.filter(motValide).slice(0, MAX_MOTS).map(aJour) }));
     publier();
+  }
+
+  /* Ces deux dessins montraient un objet, une poêle et un lit, et non la pièce.
+     Les listes déjà créées suivent, sans toucher à un mot ou une photo changés. */
+  function aJour(m) {
+    const p = m.m === 'cuisine' && m.p === 5965 ? 33070 : m.m === 'chambre' && m.p === 5988 ? 33068 : 0;
+    return p ? Object.assign({}, m, { p }) : m;
   }
 
   function difficulte(mot) {
